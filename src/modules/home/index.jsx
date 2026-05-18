@@ -1,46 +1,76 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CommonGrid2, CustomDiv } from "../../components/StyledComponent";
 import { Typography } from "@mui/material";
+import { useNavigate } from "react-router-dom";
+import { getProfile } from "../../redux/axios/Axios";
 
 export default function Home(){
-    const [count, setCount] = useState(0)
+    
+    const[count,setcount]=useState(0);
+    const [user, setUser] = useState(null);
 
+ 
+    const navigate = useNavigate();
+    const fetchProfile = async () => {
+
+    try {
+
+      const response = await getProfile();
+
+      console.log(response.data);
+
+      setUser(response.data.user);
+
+    } catch (error) {
+
+      console.log(error);
+
+    }
+  };
+  useEffect(() => {
+
+    fetchProfile();
+
+  }, []);
+    const handleLogout = () => {
+
+      localStorage.removeItem("token");
+    
+      navigate("/");
+      console.log("Log")
+    
+    };
     return(
-        <CustomDiv>
-            <CommonGrid2>
-                <section id="center">
-        
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-        <button
-        type="button"
-          onClick={()=>setCount(0)}
-        >
-          Reset
-        </button>
-      </section>
-      <div className="ticks"></div>
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+        <CustomDiv className="flex justify-center items-center  h-screen">
+          <CommonGrid2 className="grid grid-rows-2 gap-10">
+          <CommonGrid2 className="grid grid-cols-2 gap-4 pt-10"  >
+            <CommonGrid2   className="bg-green-300 mt-2" >
+                Welcome to Home page
             </CommonGrid2>
+            <CommonGrid2 className="bg-green-300 mt-2">
+                Welcome to Home page
+            </CommonGrid2>
+          </CommonGrid2>
+          <CommonGrid2 className="grid grid-row-2 gap-10">
+            <CommonGrid2> Counter is : {count}</CommonGrid2>
+            
+          
+            <CommonGrid2 className="flex justify-center items-center gap-4">
+            <button className="bg-blue-200 p-2 cursor-pointer" onClick={() => setcount(count+1)}>
+              Add
+            </button>
+            <button className="bg-red-200 p-2 cursor-pointer" onClick={() =>setcount(0)}>
+              Reset
+            </button>
+              <button className="bg-red-200 p-2 cursor-pointer"  onClick={handleLogout}>
+                Log out
+              </button>
+            </CommonGrid2>
+          </CommonGrid2>
+          
+          </CommonGrid2>
 
-
-        <CommonGrid2>
-          <Typography>
-              
-          </Typography>
-        </CommonGrid2>
+        
         </CustomDiv>
         
     )
